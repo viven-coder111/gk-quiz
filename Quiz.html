@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GK Quiz</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    button { margin: 5px; padding: 10px 15px; }
+  </style>
+</head>
+<body>
+
+<h2>🌍 GK Quiz</h2>
+<h3 id="timer">Time left: 15</h3>
+<h3 id="score">Score: 0</h3>
+
+<p id="question"></p>
+<div id="options"></div>
+
+<p id="result"></p>
+
+<script>
+const quiz = [
+  {
+    q: "What is the capital of India?",
+    options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+    answer: "New Delhi"
+  },
+  {
+    q: "Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Jupiter", "Venus"],
+    answer: "Mars"
+  },
+  {
+    q: "Who invented the telephone?",
+    options: ["Newton", "Einstein", "Alexander Graham Bell", "Edison"],
+    answer: "Alexander Graham Bell"
+  },
+  {
+    q: "What is the largest ocean?",
+    options: ["Atlantic", "Indian", "Pacific", "Arctic"],
+    answer: "Pacific"
+  },
+  {
+    q: "Which country is known as the Land of the Rising Sun?",
+    options: ["China", "Japan", "Korea", "Thailand"],
+    answer: "Japan"
+  },
+  {
+    q: "How many continents are there?",
+    options: ["5", "6", "7", "8"],
+    answer: "7"
+  },
+  {
+    q: "What gas do plants take in?",
+    options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+    answer: "Carbon Dioxide"
+  },
+  {
+    q: "Who is known as the Father of the Nation (India)?",
+    options: ["Nehru", "Gandhi", "Bose", "Patel"],
+    answer: "Gandhi"
+  },
+  {
+    q: "What is the tallest mountain in the world?",
+    options: ["K2", "Everest", "Kangchenjunga", "Lhotse"],
+    answer: "Everest"
+  },
+  {
+    q: "Which is the fastest land animal?",
+    options: ["Lion", "Tiger", "Cheetah", "Leopard"],
+    answer: "Cheetah"
+  }
+];
+
+let current = 0;
+let score = 0;
+let timeLeft = 15;
+let timer;
+
+// Load question
+function loadQuestion() {
+  document.getElementById("result").innerText = "";
+  document.getElementById("question").innerText = quiz[current].q;
+  
+  let optionsHTML = "";
+  quiz[current].options.forEach(opt => {
+    optionsHTML += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+  });
+  document.getElementById("options").innerHTML = optionsHTML;
+
+  startTimer();
+}
+
+// Timer
+function startTimer() {
+  timeLeft = 15;
+  document.getElementById("timer").innerText = "Time left: " + timeLeft;
+
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = "Time left: " + timeLeft;
+
+    if (timeLeft === 0) {
+      clearInterval(timer);
+      document.getElementById("result").innerText = "⏰ Time's up!";
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+// Check answer
+function checkAnswer(answer) {
+  clearInterval(timer);
+
+  if (answer === quiz[current].answer) {
+    score++;
+    document.getElementById("result").innerText = "✅ Correct!";
+  } else {
+    document.getElementById("result").innerText = "❌ Wrong! Answer: " + quiz[current].answer;
+  }
+
+  document.getElementById("score").innerText = "Score: " + score;
+  nextQuestion();
+}
+
+// Next question
+function nextQuestion() {
+  setTimeout(() => {
+    current++;
+    if (current < quiz.length) {
+      loadQuestion();
+    } else {
+      document.body.innerHTML = `<h2>🎉 Quiz Finished!</h2><h3>Your Score: ${score}/10</h3>`;
+    }
+  }, 1500);
+}
+
+// Start quiz
+loadQuestion();
+</script>
+
+</body>
+</html>
